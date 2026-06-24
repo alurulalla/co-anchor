@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-base text-fg antialiased;
+    /* Subtle control-room ambience: top glow + faint grid */
+    background-image:
+      radial-gradient(60rem 30rem at 50% -10rem, rgba(61, 126, 255, 0.08), transparent 70%),
+      linear-gradient(rgba(255, 255, 255, 0.014) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.014) 1px, transparent 1px);
+    background-size: 100% 100%, 44px 44px, 44px 44px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-fg;
+  }
+}
+
+@layer components {
+  /* ---- Panels (equipment-rack cards) ---- */
+  .panel {
+    @apply rounded-lg border border-line bg-panel shadow-panel;
+  }
+  .panel-header {
+    @apply flex items-center justify-between gap-3 border-b border-line px-4 py-3;
+  }
+  .panel-title {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-muted;
+  }
+  .panel-body {
+    @apply p-4;
+  }
+
+  /* ---- Buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-hover;
+  }
+  .btn-ghost {
+    @apply border border-line bg-transparent text-fg hover:bg-raised;
+  }
+  .btn-danger {
+    @apply border border-live/40 bg-live/10 text-live-soft hover:bg-live/20;
+  }
+  .btn-live {
+    @apply bg-live text-white hover:brightness-110;
+  }
+  .btn-ready {
+    @apply bg-done/15 text-done border border-done/40 hover:bg-done/25;
+  }
+  .btn-xs {
+    @apply px-2.5 py-1 text-xs;
+  }
+
+  /* ---- Form controls ---- */
+  .field {
+    @apply flex flex-col gap-1.5;
+  }
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
+  }
+  .input {
+    @apply w-full rounded-md border border-line bg-base px-3 py-2 text-sm text-fg outline-none transition placeholder:text-muted/50 focus:border-accent focus:ring-1 focus:ring-accent/40;
+  }
+  textarea.input {
+    @apply resize-y leading-relaxed;
+  }
+
+  /* ---- Status pills + LEDs ---- */
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em];
+  }
+  .led {
+    @apply inline-block h-2 w-2 shrink-0 rounded-full;
+  }
+
+  /* ---- Tag chips ---- */
+  .chip {
+    @apply inline-flex items-center rounded border border-line bg-raised px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted;
+  }
+}
